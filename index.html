@@ -3,506 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Archivio storico interattivo: scopri cos'è il progetto ed esplora le tre grandi rivoluzioni con mappe geografiche dedicate.">
-    <title>Le Tre Rivoluzioni — Atlante &amp; Archivio Storico</title>
+    <meta name="description" content="Cos'è questo sito: atlante storico interattivo dedicato alle Tre Rivoluzioni che hanno formato il mondo moderno.">
+    <title>Le Tre Rivoluzioni — Cos’è questo sito</title>
 
-    <!-- Font editoriali -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-
-    <!-- Leaflet CSS per la mappa interattiva -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- TOPBAR SOLO PER MOBILE / TABLET -->
-    <header class="mobile-topbar">
-        <button class="mobile-toggle" id="sidebarToggle" aria-label="Apri menu laterale" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-        <div class="mobile-brand">
-            <span class="mobile-crest">III</span>
-            <span>Le Tre Rivoluzioni</span>
-        </div>
-        <span class="mobile-era">1642–1840</span>
-    </header>
-
-    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
-
-    <div class="app-layout">
-        <!-- BARRA LATERALE -->
-        <aside class="sidebar" id="sidebar" aria-label="Menu di navigazione delle rivoluzioni">
-            <div class="sidebar-header">
-                <div class="sidebar-crest" aria-hidden="true">III</div>
+    <!-- BARRA SUPERIORE CON LE TRE RIVOLUZIONI -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-crest" aria-hidden="true">III</span>
                 <div>
-                    <span class="sidebar-title">Archivio Storico</span>
-                    <span class="sidebar-sub">Atlante · 1642 — 1840</span>
+                    <span class="brand-title">Archivio Storico</span>
+                    <span class="brand-sub">1642 — 1840</span>
                 </div>
-            </div>
+            </a>
 
-            <nav class="sidebar-nav">
-                <span class="nav-section-label">Introduzione</span>
-                <button class="sidebar-item active" data-view="home" type="button">
-                    <span class="item-index">00</span>
-                    <span class="item-info">
-                        <strong>Cos’è questo sito</strong>
-                        <small>Guida all’archivio e panoramica</small>
-                    </span>
-                </button>
-
-                <span class="nav-section-label">Apri una Rivoluzione</span>
-
-                <button class="sidebar-item" data-view="inglese" type="button">
-                    <span class="item-index">I</span>
-                    <span class="item-info">
-                        <strong>Rivoluzione Inglese</strong>
-                        <small>Inghilterra · 1642 — 1689</small>
-                    </span>
-                </button>
-
-                <button class="sidebar-item" data-view="americana" type="button">
-                    <span class="item-index">II</span>
-                    <span class="item-info">
-                        <strong>Rivoluzione Americana</strong>
-                        <small>Tredici Colonie · 1765 — 1783</small>
-                    </span>
-                </button>
-
-                <button class="sidebar-item" data-view="industriale" type="button">
-                    <span class="item-index">III</span>
-                    <span class="item-info">
-                        <strong>Rivoluzione Industriale</strong>
-                        <small>Gran Bretagna · 1760 — 1840</small>
-                    </span>
-                </button>
+            <nav class="top-nav" aria-label="Menu principale">
+                <a href="index.html" class="nav-link active">Cos’è questo sito</a>
+                <a href="inglese.html" class="nav-link">I. Rivoluzione Inglese</a>
+                <a href="americana.html" class="nav-link">II. Rivoluzione Americana</a>
+                <a href="industriale.html" class="nav-link">III. Rivoluzione Industriale</a>
             </nav>
 
-            <div class="sidebar-footer">
-                <p class="sidebar-tip">
-                    Scorciatoie tastiera:<br>
-                    <kbd>0</kbd> Home · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Rivoluzioni
-                </p>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Apri menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <a href="index.html" class="mobile-link active">Cos’è questo sito</a>
+            <a href="inglese.html" class="mobile-link">I. Rivoluzione Inglese</a>
+            <a href="americana.html" class="mobile-link">II. Rivoluzione Americana</a>
+            <a href="industriale.html" class="mobile-link">III. Rivoluzione Industriale</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- PRIMA SCHERMATA: COS'È QUESTO SITO -->
+        <section class="intro-hero">
+            <div class="container intro-grid">
+                <div class="intro-text">
+                    <span class="eyebrow">Benvenuto · Archivio Storico Digitale</span>
+                    <h1>Cos’è <em>questo sito</em>?</h1>
+                    <p class="intro-lead">
+                        Questo sito è un <strong>atlante storico interattivo</strong> pensato per raccontare in modo chiaro, ordinato e visivo le <strong>Tre Rivoluzioni</strong> che tra il XVII e il XIX secolo hanno cambiato per sempre la politica, i diritti civili e l’economia del mondo moderno.
+                    </p>
+
+                    <div class="what-cards">
+                        <div class="what-card">
+                            <span class="what-step">01 · L’Obiettivo</span>
+                            <h3>Comprendere la modernità</h3>
+                            <p>Riunisce le tappe essenziali, i documenti fondativi e le idee che hanno posto fine all’assolutismo.</p>
+                        </div>
+                        <div class="what-card">
+                            <span class="what-step">02 · Barra in Alto</span>
+                            <h3>Pagine dedicate</h3>
+                            <p>Dalla barra superiore puoi aprire la pagina specifica di ciascuna rivoluzione per leggerla nel dettaglio.</p>
+                        </div>
+                        <div class="what-card">
+                            <span class="what-step">03 · Mappe Storiche</span>
+                            <h3>Vedere dove è accaduto</h3>
+                            <p>Ogni pagina include una piccola mappa geografica con le città e i luoghi esatti degli eventi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="intro-visual">
+                    <figure class="editorial-frame">
+                        <img src="Assassin's Creed.jpg" alt="Dipinto storico sul fermento rivoluzionario">
+                        <figcaption>
+                            «Quando il vecchio ordine rifiuta di piegarsi, la storia lo spezza.»
+                        </figcaption>
+                    </figure>
+                </div>
             </div>
-        </aside>
+        </section>
 
-        <!-- AREA PRINCIPALE -->
-        <main class="main-stage" id="mainStage">
+        <!-- ACCESSO ALLE TRE PAGINE -->
+        <section class="home-chapters">
+            <div class="container">
+                <div class="section-header-centered">
+                    <span class="eyebrow">Seleziona una Pagina</span>
+                    <h2>Esplora le <em>Tre Rivoluzioni</em></h2>
+                    <p>Clicca su una delle tre schede oppure usa direttamente la barra di navigazione in alto.</p>
+                </div>
 
-            <!-- ===================================================
-                 PAGINA INIZIALE: COS'È QUESTO SITO
-                 =================================================== -->
-            <section class="view-panel active" id="view-home" aria-labelledby="home-title">
-                <div class="intro-hero">
-                    <div class="intro-hero-content">
-                        <span class="eyebrow">Benvenuto nell’Archivio · 1642 — 1840</span>
-                        <h1 id="home-title">
-                            Cos’è <em>questo sito</em>?
-                        </h1>
-                        <p class="intro-lead">
-                            Questo sito è un <strong>atlante storico interattivo</strong> dedicato alle <strong>Tre Rivoluzioni</strong> che, tra il Seicento e l’Ottocento, hanno demolito l’antico regime per far nascere lo Stato parlamentare, le democrazie costituzionali e la civiltà industriale moderna.
-                        </p>
-
-                        <div class="what-grid">
-                            <article class="what-box">
-                                <span class="what-step">01 · Scopo del sito</span>
-                                <h3>Capire le radici del presente</h3>
-                                <p>Raccoglie in un unico percorso chiaro e leggibile i fatti, i protagonisti, le citazioni storiche e i documenti fondativi che hanno cambiato per sempre la storia occidentale.</p>
-                            </article>
-                            <article class="what-box">
-                                <span class="what-step">02 · Barra laterale</span>
-                                <h3>Esplorazione immediata</h3>
-                                <p>Dalla <strong>barra laterale a sinistra</strong> puoi aprire in qualsiasi momento la scheda completa di ciascuna rivoluzione senza perdere il filo del percorso.</p>
-                            </article>
-                            <article class="what-box">
-                                <span class="what-step">03 · Mappe geografiche</span>
-                                <h3>Vedere dove è accaduto</h3>
-                                <p>Ogni rivoluzione è accompagnata da una <strong>mappa interattiva</strong> con le città, i porti e i campi di battaglia chiave dove la storia ha cambiato direzione.</p>
-                            </article>
+                <div class="chapter-grid">
+                    <a href="inglese.html" class="chapter-card">
+                        <div class="chapter-media">
+                            <img src="Assassin's Creed Unity.jpg" alt="Rivoluzione Inglese" loading="lazy">
+                            <span class="chapter-num">I</span>
                         </div>
-                    </div>
-
-                    <div class="intro-hero-visual">
-                        <figure class="editorial-frame">
-                            <img src="Assassin's Creed.jpg" alt="Dipinto storico sul fermento delle grandi rivoluzioni">
-                            <figcaption>
-                                «Quando il vecchio ordine rifiuta di piegarsi, la storia lo spezza.»
-                            </figcaption>
-                        </figure>
-                    </div>
-                </div>
-
-                <!-- ACCESSO RAPIDO ALLE 3 RIVOLUZIONI -->
-                <div class="home-section">
-                    <div class="section-head">
-                        <span class="eyebrow">Seleziona un Capitolo</span>
-                        <h2>Le Tre Rivoluzioni in Archivio</h2>
-                        <p>Scegli una rivoluzione qui sotto oppure aprila direttamente dalla barra laterale.</p>
-                    </div>
-
-                    <div class="quick-cards">
-                        <article class="quick-card">
-                            <div class="quick-card-img">
-                                <img src="Assassin's Creed Unity.jpg" alt="Rivoluzione Inglese" loading="lazy">
-                                <span class="quick-numeral">I</span>
-                            </div>
-                            <div class="quick-card-body">
-                                <span class="quick-meta">Inghilterra · 1642 — 1689</span>
-                                <h3>Rivoluzione <em>Inglese</em></h3>
-                                <p>Dal processo a Carlo I alla nascita della prima monarchia parlamentare con il <em>Bill of Rights</em>.</p>
-                                <button class="btn-open-view" data-goto="inglese" type="button">
-                                    Apri Rivoluzione e Mappa <span>→</span>
-                                </button>
-                            </div>
-                        </article>
-
-                        <article class="quick-card">
-                            <div class="quick-card-img">
-                                <img src="Assassin's Creed 3.jpg" alt="Rivoluzione Americana" loading="lazy">
-                                <span class="quick-numeral">II</span>
-                            </div>
-                            <div class="quick-card-body">
-                                <span class="quick-meta">Tredici Colonie · 1765 — 1783</span>
-                                <h3>Rivoluzione <em>Americana</em></h3>
-                                <p>Dalla protesta antifiscale alla Dichiarazione d’Indipendenza e alla prima Costituzione democratica.</p>
-                                <button class="btn-open-view" data-goto="americana" type="button">
-                                    Apri Rivoluzione e Mappa <span>→</span>
-                                </button>
-                            </div>
-                        </article>
-
-                        <article class="quick-card">
-                            <div class="quick-card-img">
-                                <img src="Assassin's Creed Syndicate.jpg" alt="Rivoluzione Industriale" loading="lazy">
-                                <span class="quick-numeral">III</span>
-                            </div>
-                            <div class="quick-card-body">
-                                <span class="quick-meta">Gran Bretagna · 1760 — 1840</span>
-                                <h3>Rivoluzione <em>Industriale</em></h3>
-                                <p>Il trionfo della macchina a vapore, delle fabbriche tessili, delle ferrovie e della classe operaia.</p>
-                                <button class="btn-open-view" data-goto="industriale" type="button">
-                                    Apri Rivoluzione e Mappa <span>→</span>
-                                </button>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <!-- MAPPA GLOBALE PANORAMICA -->
-                <div class="home-section">
-                    <div class="section-head">
-                        <span class="eyebrow">Atlante Geografico Generale</span>
-                        <h2>Dove sono avvenute <em>nel mondo</em></h2>
-                        <p>Clicca sui punti rossi sulla mappa per vedere l’epicentro di ciascuna rivoluzione o aprire il relativo capitolo.</p>
-                    </div>
-
-                    <div class="map-card">
-                        <div class="map-canvas" id="map-home" aria-label="Mappa globale delle tre rivoluzioni"></div>
-                        <div class="map-legend-bar">
-                            <button class="map-jump-pill" data-goto="inglese" type="button">I · Inghilterra (Londra / Naseby)</button>
-                            <button class="map-jump-pill" data-goto="americana" type="button">II · Nord America (Boston / Filadelfia)</button>
-                            <button class="map-jump-pill" data-goto="industriale" type="button">III · Gran Bretagna (Manchester / Birmingham)</button>
+                        <div class="chapter-body">
+                            <span class="chapter-meta">Inghilterra · 1642 — 1689</span>
+                            <h3>Rivoluzione <em>Inglese</em></h3>
+                            <p>Dal processo a Carlo I alla nascita della monarchia costituzionale con il <em>Bill of Rights</em>.</p>
+                            <span class="chapter-cta">Apri pagina e mappa →</span>
                         </div>
-                    </div>
-                </div>
+                    </a>
 
-                <!-- QUADRO SINOTTICO -->
-                <div class="home-section dark-band">
-                    <div class="section-head light">
-                        <span class="eyebrow gold">Quadro Sinottico</span>
-                        <h2>Tre Fratture, <em>Tre Destini</em></h2>
-                    </div>
-
-                    <div class="pillars-grid">
-                        <div class="pillar-item">
-                            <span class="pillar-num">I</span>
-                            <span class="pillar-tag">Rivoluzione Inglese</span>
-                            <h3>Politica &amp; Legge</h3>
-                            <p>Distrugge l’assolutismo regio e impone la supremazia del Parlamento e della legge sul potere del sovrano.</p>
+                    <a href="americana.html" class="chapter-card">
+                        <div class="chapter-media">
+                            <img src="Assassin's Creed 3.jpg" alt="Rivoluzione Americana" loading="lazy">
+                            <span class="chapter-num">II</span>
                         </div>
-                        <div class="pillar-item">
-                            <span class="pillar-num">II</span>
-                            <span class="pillar-tag">Rivoluzione Americana</span>
-                            <h3>Cittadinanza &amp; Libertà</h3>
-                            <p>Dimostra che una nazione può reggersi senza monarchia, fondandosi sulla separazione dei poteri e sui diritti inalienabili.</p>
+                        <div class="chapter-body">
+                            <span class="chapter-meta">Tredici Colonie · 1765 — 1783</span>
+                            <h3>Rivoluzione <em>Americana</em></h3>
+                            <p>Dalla protesta antifiscale alla Dichiarazione d’Indipendenza e alla Costituzione degli Stati Uniti.</p>
+                            <span class="chapter-cta">Apri pagina e mappa →</span>
                         </div>
-                        <div class="pillar-item">
-                            <span class="pillar-num">III</span>
-                            <span class="pillar-tag">Rivoluzione Industriale</span>
-                            <h3>Materia &amp; Capitale</h3>
-                            <p>Fornisce l’energia tecnologica ed economica per trasformare il lavoro umano e diffondere la modernità su scala globale.</p>
+                    </a>
+
+                    <a href="industriale.html" class="chapter-card">
+                        <div class="chapter-media">
+                            <img src="Assassin's Creed Syndicate.jpg" alt="Rivoluzione Industriale" loading="lazy">
+                            <span class="chapter-num">III</span>
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================
-                 PAGINA 1: RIVOLUZIONE INGLESE
-                 =================================================== -->
-            <section class="view-panel" id="view-inglese" aria-labelledby="title-inglese" hidden>
-                <div class="rev-banner">
-                    <img src="Assassin's Creed Unity.jpg" alt="Rappresentazione storica della Rivoluzione Inglese">
-                    <div class="rev-banner-scrim"></div>
-                    <div class="rev-banner-content">
-                        <span class="eyebrow gold">Capitolo I · Inghilterra · 1642 — 1689</span>
-                        <h1 id="title-inglese">La Rivoluzione <em>Inglese</em></h1>
-                        <p>Dalla caduta dell’assolutismo Stuart alla nascita della Monarchia Costituzionale.</p>
-                    </div>
-                </div>
-
-                <div class="rev-meta-strip">
-                    <div><span>Area Geografica</span><strong>Regno d’Inghilterra</strong></div>
-                    <div><span>Periodo</span><strong>1642 — 1689</strong></div>
-                    <div><span>Protagonista</span><strong>Oliver Cromwell</strong></div>
-                    <div><span>Esito</span><strong>Bill of Rights (1689)</strong></div>
-                </div>
-
-                <!-- MAPPA DEDICATA: INGHILTERRA -->
-                <div class="rev-map-section">
-                    <div class="section-head">
-                        <span class="eyebrow">Mappa Storica</span>
-                        <h2>Dove è avvenuta: <em>Inghilterra</em></h2>
-                        <p>Seleziona un luogo per centrare la mappa e leggere cosa accadde in quel punto preciso.</p>
-                    </div>
-
-                    <div class="map-split">
-                        <div class="map-canvas" id="map-inglese" aria-label="Mappa della Rivoluzione Inglese"></div>
-                        <div class="map-places" id="places-inglese"></div>
-                    </div>
-                </div>
-
-                <!-- APPROFONDIMENTO STORICO -->
-                <article class="rev-article">
-                    <p class="article-lead">
-                        La Rivoluzione Inglese rappresenta la prima volta nella storia europea in cui una nazione processa e giustizia legalmente il proprio sovrano per tradimento contro il suo stesso popolo. Non fu un mero colpo di mano militare, ma il parto cruento della <strong>sovranità parlamentare</strong>.
-                    </p>
-
-                    <div class="article-block">
-                        <h3>1. I semi dello scontro: Corona vs Parlamento</h3>
-                        <ul>
-                            <li><strong>Diritto divino e tirannide fiscale:</strong> Carlo I Stuart riteneva il potere monarchico conferito direttamente da Dio. Dal 1629 sciolse il Parlamento per 11 anni e impose tasse d’emergenza senza voto, prima fra tutte la famigerata <em>Ship Money</em>.</li>
-                            <li><strong>La frattura religiosa:</strong> I puritani calvinisti rifiutavano le gerarchie anglicane e il cerimoniale imposto dall’arcivescovo Laud, vedendovi un ritorno all’oscurantismo.</li>
-                            <li><strong>La Petition of Right (1628):</strong> Il Parlamento proclamò che nessun uomo libero poteva essere arrestato arbitrariamente né tassato senza consenso parlamentare (radici dell’<em>Habeas Corpus</em>).</li>
-                        </ul>
-                    </div>
-
-                    <blockquote class="article-quote">
-                        «La legge è al di sopra del Re, e il popolo è la fonte della giusta autorità terrena.»
-                        <cite>— Dibattiti di Putney, New Model Army (1647)</cite>
-                    </blockquote>
-
-                    <div class="article-block">
-                        <h3>2. La Guerra Civile e il New Model Army</h3>
-                        <p>
-                            Lo scontro armato (1642–1646) vide fronteggiarsi i <strong>Cavaliers</strong> (realisti, aristocrazia terriera fedele al re) e i <strong>Roundheads</strong> (parlamentaristi, borghesia cittadina e puritani).
-                        </p>
-                        <p>
-                            La svolta bellica fu guidata da <strong>Oliver Cromwell</strong>, che creò il <em>New Model Army</em>: un esercito di volontari meritocratico, fortemente motivato da fede religiosa e rigore morale, che sbaragliò l’esercito regio nella battaglia di Naseby (1645).
-                        </p>
-                    </div>
-
-                    <div class="article-block">
-                        <h3>3. Il Regicidio e il Protettorato (1649 — 1658)</h3>
-                        <p>
-                            Il <strong>30 gennaio 1649</strong>, Carlo I fu decapitato a Whitehall davanti a una folla sbigottita: cadde il dogma dell’intoccabilità del re. Venne proclamato il <em>Commonwealth</em> (la Repubblica). Tuttavia, Cromwell accentrò presto tutti i poteri diventando Lord Protettore in una severa dittatura personale. Alla sua morte nel 1658, la repubblica non resse e nel 1660 fu richiamata la monarchia con Carlo II.
-                        </p>
-                    </div>
-
-                    <div class="article-block">
-                        <h3>4. La Gloriosa Rivoluzione &amp; il Bill of Rights (1688 — 1689)</h3>
-                        <p>
-                            Quando Giacomo II tentò di restaurare il cattolicesimo e l’assolutismo, il Parlamento compì una mossa decisiva senza spargimento di sangue: depose il re e offrì la corona allo statolder olandese <strong>Guglielmo d’Orange</strong>, a patto che firmasse la <strong>Dichiarazione dei Diritti (Bill of Rights, 1689)</strong>.
-                        </p>
-                        <div class="takeaway-box">
-                            <strong>L’eredità duratura</strong>
-                            <p>Da quel giorno in Inghilterra vige il principio fondamentale <em>«Il Re regna ma non governa»</em>. Nessuna legge, tassa o esercito può esistere senza l’approvazione del Parlamento. Era nata la prima monarchia parlamentare del pianeta.</p>
+                        <div class="chapter-body">
+                            <span class="chapter-meta">Gran Bretagna · 1760 — 1840</span>
+                            <h3>Rivoluzione <em>Industriale</em></h3>
+                            <p>La macchina a vapore, le grandi fabbriche tessili, la ferrovia e la nascita della società urbana.</p>
+                            <span class="chapter-cta">Apri pagina e mappa →</span>
                         </div>
-                    </div>
+                    </a>
+                </div>
+            </div>
+        </section>
 
-                    <div class="article-footer">
-                        <a href="https://it.wikipedia.org/wiki/Guerra_civile_inglese" target="_blank" rel="noopener noreferrer" class="wiki-link">Approfondisci su Wikipedia ↗</a>
-                        <button class="btn-next-rev" data-goto="americana" type="button">Passa alla Rivoluzione Americana →</button>
-                    </div>
-                </article>
-            </section>
-
-            <!-- ===================================================
-                 PAGINA 2: RIVOLUZIONE AMERICANA
-                 =================================================== -->
-            <section class="view-panel" id="view-americana" aria-labelledby="title-americana" hidden>
-                <div class="rev-banner">
-                    <img src="Assassin's Creed 3.jpg" alt="Rappresentazione storica della Rivoluzione Americana">
-                    <div class="rev-banner-scrim"></div>
-                    <div class="rev-banner-content">
-                        <span class="eyebrow gold">Capitolo II · Tredici Colonie · 1765 — 1783</span>
-                        <h1 id="title-americana">La Rivoluzione <em>Americana</em></h1>
-                        <p>Dalla rivolta del tè alla prima repubblica democratica moderna dell’Occidente.</p>
-                    </div>
+        <!-- QUADRO SINOTTICO -->
+        <section class="dark-band">
+            <div class="container">
+                <div class="section-header-centered light">
+                    <span class="eyebrow gold">Quadro Sinottico</span>
+                    <h2>Tre Fratture, <em>Tre Destini</em></h2>
                 </div>
 
-                <div class="rev-meta-strip">
-                    <div><span>Area Geografica</span><strong>Costa Atlantica (USA)</strong></div>
-                    <div><span>Periodo</span><strong>1765 — 1783</strong></div>
-                    <div><span>Protagonista</span><strong>George Washington</strong></div>
-                    <div><span>Esito</span><strong>Indipendenza (1776) &amp; Costituzione</strong></div>
-                </div>
-
-                <!-- MAPPA DEDICATA: TREDICI COLONIE -->
-                <div class="rev-map-section">
-                    <div class="section-head">
-                        <span class="eyebrow">Mappa Storica</span>
-                        <h2>Dove è avvenuta: <em>Tredici Colonie</em></h2>
-                        <p>Esplora la costa orientale del Nord America dove nacquero gli Stati Uniti.</p>
+                <div class="pillars-grid">
+                    <div class="pillar-item">
+                        <span class="pillar-num">I</span>
+                        <span class="pillar-tag">Rivoluzione Inglese</span>
+                        <h3>Politica &amp; Legge</h3>
+                        <p>Distrugge l’assolutismo regio e impone la legge dello Stato vincolato al Parlamento eletto.</p>
                     </div>
-
-                    <div class="map-split">
-                        <div class="map-canvas" id="map-americana" aria-label="Mappa della Rivoluzione Americana"></div>
-                        <div class="map-places" id="places-americana"></div>
+                    <div class="pillar-item">
+                        <span class="pillar-num">II</span>
+                        <span class="pillar-tag">Rivoluzione Americana</span>
+                        <h3>Cittadinanza &amp; Libertà</h3>
+                        <p>Dimostra che una nazione può reggersi senza monarchia, fondandosi sui diritti naturali e sulla separazione dei poteri.</p>
                     </div>
-                </div>
-
-                <!-- APPROFONDIMENTO STORICO -->
-                <article class="rev-article">
-                    <p class="article-lead">
-                        La Rivoluzione Americana non fu soltanto una guerra coloniale d’indipendenza: fu il primo banco di prova pratico delle teorie filosofiche dell’Illuminismo. Per la prima volta un patto sociale scritto fondò una repubblica sui <strong>diritti naturali inalienabili</strong> dell’individuo.
-                    </p>
-
-                    <div class="article-block">
-                        <h3>1. Il conflitto delle imposte: «No Taxation Without Representation»</h3>
-                        <ul>
-                            <li><strong>Il costo della Guerra dei Sette Anni:</strong> Londra cercò di far pagare ai coloni i debiti del conflitto imponendo lo <em>Stamp Act</em> (1765) su bolli e documenti, e i dazi sulle importazioni di vetro, piombo e tè.</li>
-                            <li><strong>La rivendicazione giuridica:</strong> I coloni non rifiutavano l’autorità britannica in sé, ma il principio autocratico: nessun suddito poteva essere tassato da un parlamento (quello di Londra) in cui non sedeva alcun rappresentante eletto delle colonie.</li>
-                            <li><strong>Il Boston Tea Party (1773):</strong> Travestiti da nativi Mohawk, i patrioti rovesciarono in mare 342 casse di tè della Compagnia delle Indie Orientali nel porto di Boston, innescando le "leggi intollerabili" di re Giorgio III.</li>
-                        </ul>
-                    </div>
-
-                    <blockquote class="article-quote">
-                        «Noi riteniamo che queste verità siano evidenti di per sé: che tutti gli uomini sono creati uguali; che essi sono dotati dal loro Creatore di certi diritti inalienabili, tra i quali vi sono la Vita, la Libertà e il perseguimento della Felicità.»
-                        <cite>— Thomas Jefferson, Dichiarazione d’Indipendenza (4 Luglio 1776)</cite>
-                    </blockquote>
-
-                    <div class="article-block">
-                        <h3>2. La Guerra di Liberazione &amp; George Washington</h3>
-                        <p>
-                            Il Congresso Continentale di Filadelfia affidò il comando dell’Esercito Continentale a <strong>George Washington</strong>. Mal equipaggiati ma sostenuti da un fervore ideale e dalla guerriglia tattica, i coloni tennero testa all’esercito più potente del mondo.
-                        </p>
-                        <p>
-                            La vittoria di Saratoga (1777) convinse la Francia di Luigi XVI e la Spagna a scendere in campo al fianco degli insorti. L’assedio decisivo di <strong>Yorktown (1781)</strong> costrinse il generale Cornwallis alla resa, suggellata con il <strong>Trattato di Parigi (1783)</strong>.
-                        </p>
-                    </div>
-
-                    <div class="article-block">
-                        <h3>3. La Costituzione degli Stati Uniti (1787) &amp; la Separazione dei Poteri</h3>
-                        <p>
-                            A Filadelfia i padri costituenti (Madison, Hamilton, Franklin, Washington) elaborarono un capolavoro istituzionale che applicava il pensiero di Montesquieu: una repubblica presidenziale federale fondata su un rigido equilibrio di pesi e contrappesi (<em>checks and balances</em>).
-                        </p>
-                        <div class="takeaway-box">
-                            <strong>L’eredità duratura</strong>
-                            <p>La Costituzione degli Stati Uniti d’America è la più antica costituzione scritta ancora in vigore. Dimostrò all’Europa che la sovranità non scende dall’alto per grazia divina, ma promana dal basso per esplicito mandato popolare (<em>«We the People»</em>).</p>
-                        </div>
-                    </div>
-
-                    <div class="article-footer">
-                        <a href="https://it.wikipedia.org/wiki/Guerra_d%27indipendenza_americana" target="_blank" rel="noopener noreferrer" class="wiki-link">Approfondisci su Wikipedia ↗</a>
-                        <button class="btn-next-rev" data-goto="industriale" type="button">Passa alla Rivoluzione Industriale →</button>
-                    </div>
-                </article>
-            </section>
-
-            <!-- ===================================================
-                 PAGINA 3: RIVOLUZIONE INDUSTRIALE
-                 =================================================== -->
-            <section class="view-panel" id="view-industriale" aria-labelledby="title-industriale" hidden>
-                <div class="rev-banner">
-                    <img src="Assassin's Creed Syndicate.jpg" alt="La Londra dell'era industriale tra ciminiere e vapore">
-                    <div class="rev-banner-scrim"></div>
-                    <div class="rev-banner-content">
-                        <span class="eyebrow gold">Capitolo III · Gran Bretagna · 1760 — 1840</span>
-                        <h1 id="title-industriale">La Rivoluzione <em>Industriale</em></h1>
-                        <p>Dalla trazione animale al vapore fossile: la nascita della civiltà tecnologica e urbana.</p>
+                    <div class="pillar-item">
+                        <span class="pillar-num">III</span>
+                        <span class="pillar-tag">Rivoluzione Industriale</span>
+                        <h3>Materia &amp; Capitale</h3>
+                        <p>Fornisce l’energia tecnologica ed economica per trasformare il lavoro umano e connettere il globo.</p>
                     </div>
                 </div>
+            </div>
+        </section>
+    </main>
 
-                <div class="rev-meta-strip">
-                    <div><span>Area Geografica</span><strong>Gran Bretagna</strong></div>
-                    <div><span>Periodo</span><strong>1760 — 1840</strong></div>
-                    <div><span>Invenzione Chiave</span><strong>Motore a Vapore (Watt)</strong></div>
-                    <div><span>Esito</span><strong>Fabbriche, Ferrovie &amp; Capitalismo</strong></div>
-                </div>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Archivio Storico · Le Tre Rivoluzioni (1642–1840)</span>
+            <div class="footer-links">
+                <a href="index.html">Cos’è questo sito</a>
+                <a href="inglese.html">Inglese</a>
+                <a href="americana.html">Americana</a>
+                <a href="industriale.html">Industriale</a>
+            </div>
+        </div>
+    </footer>
 
-                <!-- MAPPA DEDICATA: GRAN BRETAGNA INDUSTRIALE -->
-                <div class="rev-map-section">
-                    <div class="section-head">
-                        <span class="eyebrow">Mappa Storica</span>
-                        <h2>Dove è avvenuta: <em>Gran Bretagna</em></h2>
-                        <p>Scopri il triangolo industriale tra Midlands, Lancashire e Londra dove nacque il mondo moderno.</p>
-                    </div>
-
-                    <div class="map-split">
-                        <div class="map-canvas" id="map-industriale" aria-label="Mappa della Rivoluzione Industriale"></div>
-                        <div class="map-places" id="places-industriale"></div>
-                    </div>
-                </div>
-
-                <!-- APPROFONDIMENTO STORICO -->
-                <article class="rev-article">
-                    <p class="article-lead">
-                        Diversamente dalle rivoluzioni politiche sancite da trattati o regicidi, la Rivoluzione Industriale fu una trasformazione silenziosa ma totale. Spezzò la "trappola malthusiana", moltiplicando in modo esponenziale la capacità produttiva della specie umana e plasmando per sempre l’ecologia e la società moderna.
-                    </p>
-
-                    <div class="article-block">
-                        <h3>1. Perché proprio in Gran Bretagna?</h3>
-                        <ul>
-                            <li><strong>La rivoluzione agraria:</strong> Il fenomeno delle recinzioni (<em>enclosures</em>) concentrò i terreni nelle mani di grandi proprietari capitalisti, aumentando le rese agricole ed espellendo milioni di contadini verso le città in cerca di salario.</li>
-                            <li><strong>Geologia favorevole:</strong> Il sottosuolo britannico era ricchissimo di ferro e soprattutto di <strong>carbone fossile</strong> facilmente estraibile vicino ai porti marittimi.</li>
-                            <li><strong>Commercio globale e stabilità:</strong> L’impero coloniale inglese garantiva materie prime a basso costo (cotone grezzo) e mercati di sbocco sterminati per i prodotti finiti.</li>
-                        </ul>
-                    </div>
-
-                    <blockquote class="article-quote">
-                        «La macchina a vapore ha liberato l’umanità dai vincoli della natura vivente, incatenandola però al ritmo inesorabile dell’orologio di fabbrica.»
-                        <cite>— Annotazione storica sul factory system (1830)</cite>
-                    </blockquote>
-
-                    <div class="article-block">
-                        <h3>2. Il trionfo del Vapore: Watt, i telai e la locomotiva</h3>
-                        <p>
-                            Nel 1769, <strong>James Watt</strong> perfezionò la macchina a vapore con il condensatore separato, rendendola per la prima volta efficiente e utilizzabile ovunque, non più solo a ridosso dei corsi d’acqua.
-                        </p>
-                        <p>
-                            L’accoppiata tra vapore e telai meccanici (Cartwright) rese la produzione tessile centinaia di volte più rapida. Nel 1814 George Stephenson costruì la prima locomotiva a vapore: con l’inaugurazione della ferrovia Liverpool–Manchester (1830), lo spazio e il tempo umano vennero ridisegnati per sempre.
-                        </p>
-                    </div>
-
-                    <div class="article-block">
-                        <h3>3. La nascita della Classe Operaia e la Questione Sociale</h3>
-                        <p>
-                            Migliaia di famiglie si riversarono nelle città manifatturiere (Manchester, Birmingham, Leeds). Nacquero gli <em>slum</em> sovraffollati e privi di fognature, mentre nelle officine donne e bambini lavoravano fino a 14–16 ore al giorno in condizioni durissime.
-                        </p>
-                        <p>
-                            La reazione operaia passò dalla ribellione disperata del <strong>luddismo</strong> (la distruzione dei macchinari) alla formazione delle prime società di mutuo soccorso e dei sindacati moderni (<em>Trade Unions</em>).
-                        </p>
-                        <div class="takeaway-box">
-                            <strong>L’eredità duratura</strong>
-                            <p>La Rivoluzione Industriale ha creato la borghesia imprenditoriale, il proletariato urbano e le grandi dottrine economiche contemporanee: dal liberismo di Adam Smith al socialismo scientifico di Karl Marx.</p>
-                        </div>
-                    </div>
-
-                    <div class="article-footer">
-                        <a href="https://it.wikipedia.org/wiki/Rivoluzione_industriale" target="_blank" rel="noopener noreferrer" class="wiki-link">Approfondisci su Wikipedia ↗</a>
-                        <button class="btn-next-rev" data-goto="home" type="button">Torna a «Cos’è questo sito» →</button>
-                    </div>
-                </article>
-            </section>
-
-        </main>
-    </div>
-
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="script.js"></script>
 </body>
 </html>
