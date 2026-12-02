@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="La Rivoluzione Americana (1765–1783): storia completa e mappa dei luoghi chiave.">
+    <title>Rivoluzione Americana — Archivio Storico</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-crest" aria-hidden="true">III</span>
+                <div>
+                    <span class="brand-title">Archivio Storico</span>
+                    <span class="brand-sub">1642 — 1840</span>
+                </div>
+            </a>
+
+            <nav class="top-nav" aria-label="Menu principale">
+                <a href="index.html" class="nav-link">Cos’è questo sito</a>
+                <a href="inglese.html" class="nav-link">I. Rivoluzione Inglese</a>
+                <a href="americana.html" class="nav-link active">II. Rivoluzione Americana</a>
+                <a href="industriale.html" class="nav-link">III. Rivoluzione Industriale</a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Apri menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <a href="index.html" class="mobile-link">Cos’è questo sito</a>
+            <a href="inglese.html" class="mobile-link">I. Rivoluzione Inglese</a>
+            <a href="americana.html" class="mobile-link active">II. Rivoluzione Americana</a>
+            <a href="industriale.html" class="mobile-link">III. Rivoluzione Industriale</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="rev-banner">
+            <img src="Assassin's Creed 3.jpg" alt="Rappresentazione storica della Rivoluzione Americana">
+            <div class="rev-banner-scrim"></div>
+            <div class="container rev-banner-content">
+                <span class="eyebrow gold">Capitolo II · Tredici Colonie · 1765 — 1783</span>
+                <h1>La Rivoluzione <em>Americana</em></h1>
+                <p>Dalla rivolta del tè alla prima repubblica democratica moderna dell’Occidente.</p>
+            </div>
+        </section>
+
+        <div class="rev-meta-strip">
+            <div class="container meta-strip-grid">
+                <div><span>Dove</span><strong>Tredici Colonie (USA)</strong></div>
+                <div><span>Quando</span><strong>1765 — 1783</strong></div>
+                <div><span>Figura Chiave</span><strong>George Washington</strong></div>
+                <div><span>Svolta</span><strong>4 Luglio 1776</strong></div>
+            </div>
+        </div>
+
+        <section class="rev-content-section">
+            <div class="container">
+
+                <!-- PICCOLA MAPPA: DOVE È STATA FATTA -->
+                <div class="mini-map-box">
+                    <div class="mini-map-header">
+                        <div>
+                            <span class="eyebrow">Geografia Storica</span>
+                            <h2>Dove è stata fatta: <em>Costa Atlantica</em></h2>
+                        </div>
+                        <p>Clicca sui luoghi a lato o sui punti rossi per esplorare la mappa.</p>
+                    </div>
+
+                    <div class="mini-map-grid">
+                        <div id="miniMap" class="mini-map-canvas" data-revolution-map="americana" aria-label="Piccola mappa della Rivoluzione Americana"></div>
+                        <div id="mapPlaces" class="mini-map-places"></div>
+                    </div>
+                </div>
+
+                <!-- TESTO DI SPIEGAZIONE -->
+                <article class="rev-article">
+                    <p class="article-lead">
+                        La Rivoluzione Americana non fu soltanto una guerra coloniale d’indipendenza: fu il primo banco di prova pratico delle teorie filosofiche dell’Illuminismo. Per la prima volta un patto sociale scritto fondò una repubblica sui <strong>diritti naturali inalienabili</strong> dell’individuo.
+                    </p>
+
+                    <div class="article-block">
+                        <h3>1. Il conflitto delle imposte: «No Taxation Without Representation»</h3>
+                        <ul>
+                            <li><strong>Il costo della Guerra dei Sette Anni:</strong> Londra cercò di far pagare ai coloni i debiti del conflitto imponendo lo <em>Stamp Act</em> (1765) su bolli e documenti, e i dazi sulle importazioni di vetro, piombo e tè.</li>
+                            <li><strong>La rivendicazione giuridica:</strong> I coloni non rifiutavano l’autorità britannica in sé, ma il principio autocratico: nessun suddito poteva essere tassato da un parlamento (quello di Londra) in cui non sedeva alcun rappresentante eletto delle colonie.</li>
+                            <li><strong>Il Boston Tea Party (1773):</strong> Travestiti da nativi Mohawk, i patrioti rovesciarono in mare 342 casse di tè della Compagnia delle Indie Orientali nel porto di Boston, innescando le "leggi intollerabili" di re Giorgio III.</li>
+                        </ul>
+                    </div>
+
+                    <blockquote class="article-quote">
+                        «Noi riteniamo che queste verità siano evidenti di per sé: che tutti gli uomini sono creati uguali; che essi sono dotati dal loro Creatore di certi diritti inalienabili, tra i quali vi sono la Vita, la Libertà e il perseguimento della Felicità.»
+                        <cite>— Thomas Jefferson, Dichiarazione d’Indipendenza (4 Luglio 1776)</cite>
+                    </blockquote>
+
+                    <div class="article-block">
+                        <h3>2. La Guerra di Liberazione &amp; George Washington</h3>
+                        <p>
+                            Il Congresso Continentale di Filadelfia affidò il comando dell’Esercito Continentale a <strong>George Washington</strong>. Mal equipaggiati ma sostenuti da un fervore ideale e dalla guerriglia tattica, i coloni tennero testa all’esercito più potente del mondo.
+                        </p>
+                        <p>
+                            La vittoria di Saratoga (1777) convinse la Francia di Luigi XVI e la Spagna a scendere in campo al fianco degli insorti. L’assedio decisivo di <strong>Yorktown (1781)</strong> costrinse il generale Cornwallis alla resa, suggellata con il <strong>Trattato di Parigi (1783)</strong>.
+                        </p>
+                    </div>
+
+                    <div class="article-block">
+                        <h3>3. La Costituzione degli Stati Uniti (1787) &amp; la Separazione dei Poteri</h3>
+                        <p>
+                            A Filadelfia i padri costituenti (Madison, Hamilton, Franklin, Washington) elaborarono un capolavoro istituzionale che applicava il pensiero di Montesquieu: una repubblica presidenziale federale fondata su un rigido equilibrio di pesi e contrappesi (<em>checks and balances</em>).
+                        </p>
+                        <div class="takeaway-box">
+                            <strong>L’eredità duratura</strong>
+                            <p>La Costituzione degli Stati Uniti d’America è la più antica costituzione scritta ancora in vigore. Dimostrò all’Europa che la sovranità non scende dall’alto per grazia divina, ma promana dal basso per esplicito mandato popolare (<em>«We the People»</em>).</p>
+                        </div>
+                    </div>
+
+                    <div class="article-footer">
+                        <a href="https://it.wikipedia.org/wiki/Guerra_d%27indipendenza_americana" target="_blank" rel="noopener noreferrer" class="wiki-link">Approfondisci su Wikipedia ↗</a>
+                        <a href="industriale.html" class="btn-next-page">Prossima: Rivoluzione Industriale →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Archivio Storico · Le Tre Rivoluzioni (1642–1840)</span>
+            <div class="footer-links">
+                <a href="index.html">Cos’è questo sito</a>
+                <a href="inglese.html">Inglese</a>
+                <a href="americana.html">Americana</a>
+                <a href="industriale.html">Industriale</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>

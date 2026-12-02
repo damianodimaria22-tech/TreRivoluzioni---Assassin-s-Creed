@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="La Rivoluzione Inglese (1642–1689): storia completa e mappa dei luoghi chiave.">
+    <title>Rivoluzione Inglese — Archivio Storico</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-crest" aria-hidden="true">III</span>
+                <div>
+                    <span class="brand-title">Archivio Storico</span>
+                    <span class="brand-sub">1642 — 1840</span>
+                </div>
+            </a>
+
+            <nav class="top-nav" aria-label="Menu principale">
+                <a href="index.html" class="nav-link">Cos’è questo sito</a>
+                <a href="inglese.html" class="nav-link active">I. Rivoluzione Inglese</a>
+                <a href="americana.html" class="nav-link">II. Rivoluzione Americana</a>
+                <a href="industriale.html" class="nav-link">III. Rivoluzione Industriale</a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Apri menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <a href="index.html" class="mobile-link">Cos’è questo sito</a>
+            <a href="inglese.html" class="mobile-link active">I. Rivoluzione Inglese</a>
+            <a href="americana.html" class="mobile-link">II. Rivoluzione Americana</a>
+            <a href="industriale.html" class="mobile-link">III. Rivoluzione Industriale</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="rev-banner">
+            <img src="Assassin's Creed Unity.jpg" alt="Rappresentazione storica della Rivoluzione Inglese">
+            <div class="rev-banner-scrim"></div>
+            <div class="container rev-banner-content">
+                <span class="eyebrow gold">Capitolo I · Inghilterra · 1642 — 1689</span>
+                <h1>La Rivoluzione <em>Inglese</em></h1>
+                <p>Dalla caduta dell’assolutismo Stuart alla nascita della Monarchia Costituzionale.</p>
+            </div>
+        </section>
+
+        <div class="rev-meta-strip">
+            <div class="container meta-strip-grid">
+                <div><span>Dove</span><strong>Regno d’Inghilterra</strong></div>
+                <div><span>Quando</span><strong>1642 — 1689</strong></div>
+                <div><span>Figura Chiave</span><strong>Oliver Cromwell</strong></div>
+                <div><span>Svolta</span><strong>Bill of Rights (1689)</strong></div>
+            </div>
+        </div>
+
+        <section class="rev-content-section">
+            <div class="container">
+
+                <!-- PICCOLA MAPPA: DOVE È STATA FATTA -->
+                <div class="mini-map-box">
+                    <div class="mini-map-header">
+                        <div>
+                            <span class="eyebrow">Geografia Storica</span>
+                            <h2>Dove è stata fatta: <em>Inghilterra</em></h2>
+                        </div>
+                        <p>Clicca sui luoghi a lato o sui punti rossi per esplorare la mappa.</p>
+                    </div>
+
+                    <div class="mini-map-grid">
+                        <div id="miniMap" class="mini-map-canvas" data-revolution-map="inglese" aria-label="Piccola mappa della Rivoluzione Inglese"></div>
+                        <div id="mapPlaces" class="mini-map-places"></div>
+                    </div>
+                </div>
+
+                <!-- TESTO DI SPIEGAZIONE -->
+                <article class="rev-article">
+                    <p class="article-lead">
+                        La Rivoluzione Inglese rappresenta la prima volta nella storia europea in cui una nazione processa e giustizia legalmente il proprio sovrano per tradimento contro il suo stesso popolo. Non fu un mero colpo di mano militare, ma il parto cruento della <strong>sovranità parlamentare</strong>.
+                    </p>
+
+                    <div class="article-block">
+                        <h3>1. I semi dello scontro: Corona vs Parlamento</h3>
+                        <ul>
+                            <li><strong>Diritto divino e tirannide fiscale:</strong> Carlo I Stuart riteneva il potere monarchico conferito direttamente da Dio. Dal 1629 sciolse il Parlamento per 11 anni e impose tasse d’emergenza senza voto, prima fra tutte la famigerata <em>Ship Money</em>.</li>
+                            <li><strong>La frattura religiosa:</strong> I puritani calvinisti rifiutavano le gerarchie anglicane e il cerimoniale quasi cattolico imposto dall’arcivescovo Laud, vedendovi un ritorno all’oscurantismo.</li>
+                            <li><strong>La Petition of Right (1628):</strong> Il Parlamento proclamò che nessun uomo libero poteva essere arrestato arbitrariamente né tassato senza consenso parlamentare (radici dell’<em>Habeas Corpus</em>).</li>
+                        </ul>
+                    </div>
+
+                    <blockquote class="article-quote">
+                        «La legge è al di sopra del Re, e il popolo è la fonte della giusta autorità terrena.»
+                        <cite>— Dibattiti di Putney, New Model Army (1647)</cite>
+                    </blockquote>
+
+                    <div class="article-block">
+                        <h3>2. La Guerra Civile e il New Model Army</h3>
+                        <p>
+                            Lo scontro armato (1642–1646) vide fronteggiarsi i <strong>Cavaliers</strong> (realisti, aristocrazia terriera fedele al re) e i <strong>Roundheads</strong> (parlamentaristi, borghesia cittadina e puritani).
+                        </p>
+                        <p>
+                            La svolta bellica fu guidata da <strong>Oliver Cromwell</strong>, che creò il <em>New Model Army</em>: un esercito di volontari meritocratico, fortemente motivato da fede religiosa e rigore morale, che sbaragliò l’esercito regio nella battaglia di Naseby (1645).
+                        </p>
+                    </div>
+
+                    <div class="article-block">
+                        <h3>3. Il Regicidio e il Protettorato (1649 — 1658)</h3>
+                        <p>
+                            Il <strong>30 gennaio 1649</strong>, Carlo I fu decapitato a Whitehall davanti a una folla sbigottita: cadde il dogma dell’intoccabilità del re. Venne proclamato il <em>Commonwealth</em> (la Repubblica). Tuttavia, Cromwell accentrò presto tutti i poteri diventando Lord Protettore in una severa dittatura personale. Alla sua morte nel 1658, la repubblica non resse e nel 1660 fu richiamata la monarchia con Carlo II.
+                        </p>
+                    </div>
+
+                    <div class="article-block">
+                        <h3>4. La Gloriosa Rivoluzione &amp; il Bill of Rights (1688 — 1689)</h3>
+                        <p>
+                            Quando Giacomo II tentò di restaurare il cattolicesimo e l’assolutismo, il Parlamento compì una mossa decisiva senza spargimento di sangue: depose il re e offrì la corona allo statolder olandese <strong>Guglielmo d’Orange</strong>, a patto che firmasse la <strong>Dichiarazione dei Diritti (Bill of Rights, 1689)</strong>.
+                        </p>
+                        <div class="takeaway-box">
+                            <strong>L’eredità duratura</strong>
+                            <p>Da quel giorno in Inghilterra vige il principio fondamentale <em>«Il Re regna ma non governa»</em>. Nessuna legge, tassa o esercito può esistere senza l’approvazione del Parlamento. Era nata la prima monarchia parlamentare del pianeta.</p>
+                        </div>
+                    </div>
+
+                    <div class="article-footer">
+                        <a href="https://it.wikipedia.org/wiki/Guerra_civile_inglese" target="_blank" rel="noopener noreferrer" class="wiki-link">Approfondisci su Wikipedia ↗</a>
+                        <a href="americana.html" class="btn-next-page">Prossima: Rivoluzione Americana →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Archivio Storico · Le Tre Rivoluzioni (1642–1840)</span>
+            <div class="footer-links">
+                <a href="index.html">Cos’è questo sito</a>
+                <a href="inglese.html">Inglese</a>
+                <a href="americana.html">Americana</a>
+                <a href="industriale.html">Industriale</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>
