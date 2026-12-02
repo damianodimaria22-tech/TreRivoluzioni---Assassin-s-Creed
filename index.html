@@ -4,304 +4,319 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Archivio storico interattivo: le tre grandi rivoluzioni che hanno forgiato il mondo contemporaneo.">
-    <title>Le Tre Rivoluzioni — Archivio Storico</title>
-    
+    <title>Le Tre Rivoluzioni — Archivio Storico · Dal 1642</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="archive-grain" aria-hidden="true"></div>
-    <div class="ambient-glow" aria-hidden="true"></div>
 
-    <header class="site-header">
-        <a class="brand" href="#top" aria-label="Torna alla copertina">
-            <span class="brand-seal">N° 03</span>
-            <div class="brand-text">
-                <span class="brand-title">Archivio Rivoluzioni</span>
-                <span class="brand-sub">Dossier Storico · 1642 — 1840</span>
-            </div>
-        </a>
+    <!-- HEADER CENTRATO IN STILE ANTINORI -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <nav class="nav-group nav-left" aria-label="Navigazione principale sinistra">
+                <a href="#storia" class="nav-link">La Storia</a>
+                <a href="#mappa" class="nav-link">Le Rivoluzioni</a>
+            </nav>
 
-        <div class="header-status">
-            <span class="status-pulse"></span>
-            <span class="status-text">Fascicoli declassificati</span>
-            <span class="status-badge">Collezione Completa</span>
+            <a class="brand" href="#top" aria-label="Torna alla copertina">
+                <span class="brand-crest" aria-hidden="true">
+                    <span class="crest-roman">III</span>
+                </span>
+                <span class="brand-wordmark">Archivio Storico</span>
+                <span class="brand-sub">1642 — 1840</span>
+            </a>
+
+            <nav class="nav-group nav-right" aria-label="Navigazione principale destra">
+                <a href="#pilastri" class="nav-link">I Pilastri</a>
+                <a href="#mappa" class="nav-cta">Esplora</a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Apri menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
         </div>
 
-        <div class="header-actions">
-            <a class="jump-btn" href="#mappa">Esplora Fascicoli <span>↓</span></a>
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <a href="#storia" class="mobile-link">La Storia</a>
+            <a href="#mappa" class="mobile-link">Le Rivoluzioni</a>
+            <a href="#pilastri" class="mobile-link">I Pilastri</a>
+            <a href="#mappa" class="mobile-link highlight">Consulta i Capitoli</a>
         </div>
     </header>
 
     <main id="top">
+        <!-- HERO FULL-BLEED CINEMATOGRAFICO -->
         <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-media">
+                <img src="Assassin's Creed.jpg" alt="Dipinto d'epoca che ritrae il fermento rivoluzionario" class="hero-img">
+                <div class="hero-scrim" aria-hidden="true"></div>
+            </div>
+
             <div class="hero-content">
-                <div class="classified-stamp">FONDO STORICO · ATTO I, II, III</div>
-                <p class="hero-serial">REGISTRO NAZIONALE // PROTOCOLLO MOD-REV</p>
+                <span class="hero-eyebrow">1642 — 1840 · Storia della Modernità</span>
                 <h1 id="hero-title">
-                    Le Tre<br>
-                    <span class="emphasis">Rivoluzioni</span><br>
-                    della Storia.
+                    Le Tre <em>Rivoluzioni</em><br>
+                    che hanno forgiato il mondo
                 </h1>
                 <p class="hero-lead">
-                    Tra il fumo delle prime fabbriche tessili, il sangue versato sui pavimenti di Westminster e il grido di libertà oltre l’Atlantico. Tre scosse sismiche hanno sepolto l'antico regime per inaugurare la modernità.
+                    Tra le aule di Westminster, le colonie d’oltreoceano e il vapore delle prime officine: tre svolte irreversibili che hanno sepolto l’antico regime per inaugurare la civiltà contemporanea.
                 </p>
-                <div class="hero-cta-group">
-                    <a class="primary-pill" href="#mappa">
-                        <span>Consulta i Fascicoli</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                    </a>
-                    <div class="hero-legend">
-                        <span class="legend-key">Scorciatoia</span>
-                        <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> per aprire i dossier
-                    </div>
+                <div class="hero-actions">
+                    <a class="btn-editorial" href="#mappa">Scopri i Capitoli</a>
+                    <span class="hero-shortcuts">
+                        Accesso rapido <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>
+                    </span>
                 </div>
             </div>
 
-            <div class="hero-visual">
-                <div class="visual-frame">
-                    <div class="crosshair top-left">+</div>
-                    <div class="crosshair top-right">+</div>
-                    <div class="crosshair bottom-left">+</div>
-                    <div class="crosshair bottom-right">+</div>
-                    
-                    <img src="Assassin's Creed.jpg" alt="Dipinto d'epoca che ritrae il fermento rivoluzionario" class="hero-img">
-                    <div class="visual-overlay"></div>
-                    
-                    <div class="visual-tagline">
-                        <span class="tag-meta">FIG. 00 · EPIGRAFE GENERALE</span>
-                        <p class="tag-quote">«Quando il vecchio ordine rifiuta di piegarsi, la storia lo spezza.»</p>
+            <a class="scroll-indicator" href="#storia" aria-label="Scorri verso la storia">
+                <span class="scroll-label">Scorri</span>
+                <span class="scroll-line"></span>
+            </a>
+        </section>
+
+        <!-- SEZIONE MANIFESTO / LA STORIA -->
+        <section class="heritage-intro reveal" id="storia" aria-label="Introduzione storica">
+            <div class="container-narrow">
+                <div class="ornament-line" aria-hidden="true"></div>
+                <span class="section-eyebrow">Un’Eredità Lungo Due Secoli</span>
+                <h2 class="heritage-quote">
+                    «Quando il vecchio ordine rifiuta di piegarsi, la storia lo spezza. Non semplici insurrezioni, ma il cambio profondo del codice civile, politico ed economico dell’Occidente.»
+                </h2>
+                <div class="ornament-line" aria-hidden="true"></div>
+
+                <div class="heritage-metrics">
+                    <div class="metric-item">
+                        <span class="metric-value">03</span>
+                        <span class="metric-label">Rivoluzioni Fondative</span>
+                        <span class="metric-note">Parlamentare · Indipendenza · Industriale</span>
+                    </div>
+                    <div class="metric-divider" aria-hidden="true"></div>
+                    <div class="metric-item">
+                        <span class="metric-value">198</span>
+                        <span class="metric-label">Anni di Trasformazione</span>
+                        <span class="metric-note">Dalla Guerra Civile Inglese alle ferrovie</span>
+                    </div>
+                    <div class="metric-divider" aria-hidden="true"></div>
+                    <div class="metric-item">
+                        <span class="metric-value">1642</span>
+                        <span class="metric-label">L’Anno della Svolta</span>
+                        <span class="metric-note">Nascita di diritti, costituzioni e mercato</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="stats-ribbon" aria-label="Parametri dell'archivio">
-            <div class="stat-cell">
-                <span class="stat-number">03</span>
-                <div class="stat-desc">
-                    <strong>Rivoluzioni Fondative</strong>
-                    <span>Parlamentare · Indipendenza · Industriale</span>
-                </div>
-            </div>
-            <div class="stat-cell">
-                <span class="stat-number">198</span>
-                <div class="stat-desc">
-                    <strong>Anni di Trasformazione</strong>
-                    <span>Dalla Guerra Civile Inglese alle prime ferrovie</span>
-                </div>
-            </div>
-            <div class="stat-cell">
-                <span class="stat-number">100%</span>
-                <div class="stat-desc">
-                    <strong>Ridisegno del Mondo</strong>
-                    <span>Nascita di democrazie, diritti e capitalismo</span>
-                </div>
-            </div>
-            <div class="stat-cell stat-callout">
-                <p>«Non semplici insurrezioni, ma il cambio irreversibile del codice genetico della civiltà occidentale.»</p>
-            </div>
-        </section>
-
+        <!-- SEZIONE CAPITOLI / COLLEZIONE -->
         <section class="dossier-section" id="mappa" aria-labelledby="dossier-title">
-            <div class="section-topbar">
-                <div class="section-heading">
-                    <span class="section-tag">CATALOGO CRONOLOGICO</span>
-                    <h2 id="dossier-title">Fascicoli <em>declassificati</em></h2>
-                </div>
+            <div class="container">
+                <div class="section-header-centered reveal">
+                    <span class="section-eyebrow">Archivio Cronologico</span>
+                    <h2 id="dossier-title">I Capitoli della <em>Modernità</em></h2>
+                    <p class="section-subtitle">
+                        Tre epoche, tre geografie, un unico filo conduttore verso la libertà politica e l’innovazione tecnica.
+                    </p>
 
-                <div class="filter-wrapper">
                     <div class="filters" role="group" aria-label="Filtra per secolo">
                         <button class="filter active" data-filter="all">
-                            Tutti <span class="badge" id="count-all">3</span>
+                            Tutte le Epoche <span class="badge">3</span>
                         </button>
                         <button class="filter" data-filter="1600">
-                            XVII Secolo <span class="badge" id="count-1600">1</span>
+                            XVII Secolo <span class="badge">1</span>
                         </button>
                         <button class="filter" data-filter="1700">
-                            XVIII Secolo <span class="badge" id="count-1700">2</span>
+                            XVIII Secolo <span class="badge">2</span>
                         </button>
                     </div>
                 </div>
+
+                <div class="dossier-grid" id="timeline">
+
+                    <!-- Capitolo 01 -->
+                    <article class="dossier-card reveal" data-period="1600" data-index="1">
+                        <div class="card-media">
+                            <img src="Assassin's Creed Unity.jpg" alt="Rappresentazione storica della Rivoluzione Inglese" loading="lazy">
+                            <div class="card-overlay"></div>
+                            <span class="card-numeral">I</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Inghilterra</span>
+                                <span class="dot" aria-hidden="true">·</span>
+                                <span>1642 — 1689</span>
+                            </div>
+                            <h3>Rivoluzione <em>Inglese</em></h3>
+                            <p class="card-summary">
+                                La caduta di Carlo I, la repubblica di Oliver Cromwell e la Gloriosa Rivoluzione: per la prima volta un sovrano si inchina davanti alla legge e al Parlamento.
+                            </p>
+
+                            <dl class="card-facts">
+                                <div>
+                                    <dt>Protagonista</dt>
+                                    <dd>Oliver Cromwell</dd>
+                                </div>
+                                <div>
+                                    <dt>Documento</dt>
+                                    <dd>Bill of Rights (1689)</dd>
+                                </div>
+                            </dl>
+
+                            <button class="open-dossier-btn" data-modal="modalInglese" aria-haspopup="dialog">
+                                <span>Approfondisci il Capitolo</span>
+                                <span class="btn-arrow" aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Capitolo 02 -->
+                    <article class="dossier-card reveal" data-period="1700" data-index="2">
+                        <div class="card-media">
+                            <img src="Assassin's Creed 3.jpg" alt="Rappresentazione storica della Guerra di Indipendenza Americana" loading="lazy">
+                            <div class="card-overlay"></div>
+                            <span class="card-numeral">II</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Tredici Colonie</span>
+                                <span class="dot" aria-hidden="true">·</span>
+                                <span>1765 — 1783</span>
+                            </div>
+                            <h3>Rivoluzione <em>Americana</em></h3>
+                            <p class="card-summary">
+                                Una rivolta contro le tasse coloniali si trasforma nel manifesto dell’Illuminismo: nasce la prima repubblica costituzionale a sovranità popolare.
+                            </p>
+
+                            <dl class="card-facts">
+                                <div>
+                                    <dt>Protagonista</dt>
+                                    <dd>George Washington</dd>
+                                </div>
+                                <div>
+                                    <dt>Svolta</dt>
+                                    <dd>4 Luglio 1776</dd>
+                                </div>
+                            </dl>
+
+                            <button class="open-dossier-btn" data-modal="modalAmericana" aria-haspopup="dialog">
+                                <span>Approfondisci il Capitolo</span>
+                                <span class="btn-arrow" aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Capitolo 03 -->
+                    <article class="dossier-card reveal" data-period="1700" data-index="3">
+                        <div class="card-media">
+                            <img src="Assassin's Creed Syndicate.jpg" alt="La Londra dell'era industriale tra ciminiere e vapore" loading="lazy">
+                            <div class="card-overlay"></div>
+                            <span class="card-numeral">III</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Gran Bretagna</span>
+                                <span class="dot" aria-hidden="true">·</span>
+                                <span>1760 — 1840</span>
+                            </div>
+                            <h3>Rivoluzione <em>Industriale</em></h3>
+                            <p class="card-summary">
+                                La macchina a vapore supera i limiti dell’energia umana, trasforma le campagne in grandi metropoli produttive e inaugura l’era del capitalismo globale.
+                            </p>
+
+                            <dl class="card-facts">
+                                <div>
+                                    <dt>Invenzione</dt>
+                                    <dd>Motore di James Watt</dd>
+                                </div>
+                                <div>
+                                    <dt>Svolta</dt>
+                                    <dd>Ferrovia &amp; Telai (1785)</dd>
+                                </div>
+                            </dl>
+
+                            <button class="open-dossier-btn" data-modal="modalIndustriale" aria-haspopup="dialog">
+                                <span>Approfondisci il Capitolo</span>
+                                <span class="btn-arrow" aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p class="empty-state" hidden>Nessun capitolo disponibile per il periodo selezionato.</p>
             </div>
-
-            <div class="dossier-grid" id="timeline">
-                
-                <!-- Memoria 01 -->
-                <article class="dossier-card" data-period="1600" data-index="1">
-                    <div class="card-stamp">MEMORIA 01</div>
-                    <div class="card-header-bar">
-                        <span class="card-period-label">Inghilterra</span>
-                        <span class="card-era">1642 — 1689</span>
-                    </div>
-
-                    <div class="card-media">
-                        <img src="Assassin's Creed Unity.jpg" alt="Rappresentazione storica della Rivoluzione Inglese" loading="lazy">
-                        <div class="media-vignette"></div>
-                        <span class="media-subject">Il processo al Re & la Monarchia Costituzionale</span>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="card-tags">
-                            <span class="tag">Sovranità</span>
-                            <span class="tag">Bill of Rights</span>
-                        </div>
-                        <h3>Rivoluzione<br><em>Inglese</em></h3>
-                        <p class="card-summary">
-                            La decapitazione di Carlo I, la dittatura di Oliver Cromwell e la Gloriosa Rivoluzione: per la prima volta un re abdica di fronte alla legge e al Parlamento.
-                        </p>
-
-                        <div class="card-key-facts">
-                            <div class="fact-mini">
-                                <strong>Figura Chiave:</strong> Oliver Cromwell
-                            </div>
-                            <div class="fact-mini">
-                                <strong>Svolta:</strong> Bill of Rights (1689)
-                            </div>
-                        </div>
-
-                        <button class="open-dossier-btn" data-modal="modalInglese" aria-haspopup="dialog">
-                            <span>Apri Dossier Confidenziale</span>
-                            <span class="btn-arrow">↗</span>
-                        </button>
-                    </div>
-                </article>
-
-                <!-- Memoria 02 -->
-                <article class="dossier-card" data-period="1700" data-index="2">
-                    <div class="card-stamp">MEMORIA 02</div>
-                    <div class="card-header-bar">
-                        <span class="card-period-label">Tredici Colonie</span>
-                        <span class="card-era">1765 — 1783</span>
-                    </div>
-
-                    <div class="card-media">
-                        <img src="Assassin's Creed 3.jpg" alt="Rappresentazione storica della Guerra di Indipendenza Americana" loading="lazy">
-                        <div class="media-vignette"></div>
-                        <span class="media-subject">Dalle Tredici Colonie alla Costituzione</span>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="card-tags">
-                            <span class="tag">Autodeterminazione</span>
-                            <span class="tag">Diritti Naturali</span>
-                        </div>
-                        <h3>Rivoluzione<br><em>Americana</em></h3>
-                        <p class="card-summary">
-                            Un'insurrezione antifiscale si trasforma nel manifesto universale dell'Illuminismo: nasce la prima Repubblica democratica moderna a sovranità popolare.
-                        </p>
-
-                        <div class="card-key-facts">
-                            <div class="fact-mini">
-                                <strong>Figura Chiave:</strong> George Washington
-                            </div>
-                            <div class="fact-mini">
-                                <strong>Svolta:</strong> 4 Luglio 1776
-                            </div>
-                        </div>
-
-                        <button class="open-dossier-btn" data-modal="modalAmericana" aria-haspopup="dialog">
-                            <span>Apri Dossier Confidenziale</span>
-                            <span class="btn-arrow">↗</span>
-                        </button>
-                    </div>
-                </article>
-
-                <!-- Memoria 03 -->
-                <article class="dossier-card" data-period="1700" data-index="3">
-                    <div class="card-stamp">MEMORIA 03</div>
-                    <div class="card-header-bar">
-                        <span class="card-period-label">Gran Bretagna</span>
-                        <span class="card-era">1760 — 1840</span>
-                    </div>
-
-                    <div class="card-media">
-                        <img src="Assassin's Creed Syndicate.jpg" alt="La fitta Londra dell'era industriale con ciminiere e vapore" loading="lazy">
-                        <div class="media-vignette"></div>
-                        <span class="media-subject">Il telaio a vapore e l'ascesa delle megalopoli</span>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="card-tags">
-                            <span class="tag">Energia Termica</span>
-                            <span class="tag">Classe Operaia</span>
-                        </div>
-                        <h3>Rivoluzione<br><em>Industriale</em></h3>
-                        <p class="card-summary">
-                            La macchina a vapore cancella i limiti fisici della produzione umana. Sconvolge la geografia rurale, fonda il capitalismo globale e crea la questione operaia.
-                        </p>
-
-                        <div class="card-key-facts">
-                            <div class="fact-mini">
-                                <strong>Invenzione:</strong> Motore di James Watt
-                            </div>
-                            <div class="fact-mini">
-                                <strong>Svolta:</strong> Ferrovia & Telai (1785)
-                            </div>
-                        </div>
-
-                        <button class="open-dossier-btn" data-modal="modalIndustriale" aria-haspopup="dialog">
-                            <span>Apri Dossier Confidenziale</span>
-                            <span class="btn-arrow">↗</span>
-                        </button>
-                    </div>
-                </article>
-
-            </div>
-            <p class="empty-state" hidden>Nessun fascicolo trovato per questa classificazione temporale.</p>
         </section>
 
-        <section class="comparison-section">
-            <div class="comparison-header">
-                <span class="section-tag">QUADRO SINOTTICO</span>
-                <h3>Tre Fratture, Tre Destini</h3>
-                <p>Come le tre rivoluzioni hanno cooperato per fondare lo Stato contemporaneo:</p>
-            </div>
+        <!-- SEZIONE SCURA EDITORIALE / QUADRO SINOTTICO -->
+        <section class="comparison-section" id="pilastri" aria-labelledby="pilastri-title">
+            <div class="container">
+                <div class="comparison-header reveal">
+                    <span class="section-eyebrow gold">Quadro Sinottico</span>
+                    <h2 id="pilastri-title">Tre Fratture, <em>Tre Destini</em></h2>
+                    <p>Come le tre rivoluzioni hanno cooperato per edificare lo Stato e la società contemporanea.</p>
+                </div>
 
-            <div class="matrix-grid">
-                <div class="matrix-column">
-                    <span class="matrix-code">DOC. A</span>
-                    <h4>Politica & Legge</h4>
-                    <p class="matrix-rev">Rivoluzione Inglese</p>
-                    <p class="matrix-text">Distrugge l'assolutismo regio e impone la legge dello Stato sovrano vincolato al Parlamento eletto.</p>
-                </div>
-                <div class="matrix-column">
-                    <span class="matrix-code">DOC. B</span>
-                    <h4>Cittadinanza & Libertà</h4>
-                    <p class="matrix-rev">Rivoluzione Americana</p>
-                    <p class="matrix-text">Dimostra che una nazione può reggersi senza monarchia, fondandosi sulla separazione dei poteri e sui diritti inalienabili.</p>
-                </div>
-                <div class="matrix-column">
-                    <span class="matrix-code">DOC. C</span>
-                    <h4>Materia & Capitale</h4>
-                    <p class="matrix-rev">Rivoluzione Industriale</p>
-                    <p class="matrix-text">Fornisce l'energia tecnologica ed economica per diffondere queste idee in tutto il globo a velocità meccanica.</p>
+                <div class="matrix-grid">
+                    <div class="matrix-column reveal">
+                        <span class="matrix-numeral">I</span>
+                        <span class="matrix-rev">Rivoluzione Inglese</span>
+                        <h3>Politica &amp; Legge</h3>
+                        <p class="matrix-text">
+                            Supera l’assolutismo regio per diritto divino e consacra il primato della legge e del Parlamento rappresentativo sulla volontà del singolo.
+                        </p>
+                    </div>
+                    <div class="matrix-column reveal">
+                        <span class="matrix-numeral">II</span>
+                        <span class="matrix-rev">Rivoluzione Americana</span>
+                        <h3>Cittadinanza &amp; Libertà</h3>
+                        <p class="matrix-text">
+                            Dimostra che una comunità politica può reggersi senza monarchia, fondandosi sulla separazione dei poteri e sui diritti inalienabili dell’individuo.
+                        </p>
+                    </div>
+                    <div class="matrix-column reveal">
+                        <span class="matrix-numeral">III</span>
+                        <span class="matrix-rev">Rivoluzione Industriale</span>
+                        <h3>Materia &amp; Capitale</h3>
+                        <p class="matrix-text">
+                            Fornisce l’energia tecnologica, produttiva ed economica per trasformare radicalmente il lavoro umano e diffondere la modernità su scala globale.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- FOOTER CLASSICO DI PRESTIGIO -->
     <footer class="site-footer">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <span class="footer-seal">ARCHIVIO STORICO UNIVERSITARIO</span>
-                <p>Memoria storica per comprendere le contraddizioni e le conquiste della modernità.</p>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="footer-crest">III</span>
+                    <span class="footer-seal">Archivio Storico · Le Tre Rivoluzioni</span>
+                    <p>Un percorso editoriale per comprendere le radici politiche, giuridiche e tecnologiche del mondo contemporaneo.</p>
+                </div>
+
+                <div class="footer-nav">
+                    <span class="footer-heading">Capitoli in Archivio</span>
+                    <ul>
+                        <li><a href="#mappa" data-shortcut="1">I. Rivoluzione Inglese (1642–1689)</a></li>
+                        <li><a href="#mappa" data-shortcut="2">II. Rivoluzione Americana (1765–1783)</a></li>
+                        <li><a href="#mappa" data-shortcut="3">III. Rivoluzione Industriale (1760–1840)</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="footer-nav">
-                <span class="footer-heading">Navigazione Rapida</span>
-                <ul>
-                    <li><a href="#mappa" data-shortcut="1">Memoria 01: Inghilterra</a></li>
-                    <li><a href="#mappa" data-shortcut="2">Memoria 02: America</a></li>
-                    <li><a href="#mappa" data-shortcut="3">Memoria 03: Industria</a></li>
-                </ul>
+
+            <div class="footer-bottom">
+                <span>Archivio Storico · Edizione Digitale</span>
+                <span>Tasti rapidi: 1 · 2 · 3 · ESC</span>
+                <a class="back-top" href="#top">Torna all’inizio ↑</a>
             </div>
-        </div>
-        <div class="footer-bottom">
-            <span>REGISTRO ACCADEMICO · 2026 // OPEN ARCHIVE</span>
-            <span>Tipografia: Newsreader & DM Mono</span>
-            <a class="back-top" href="#top">Torna in Cima ↑</a>
         </div>
     </footer>
 
@@ -309,17 +324,14 @@
     <div class="modal" id="modalInglese" role="dialog" aria-modal="true" aria-labelledby="titleInglese" hidden>
         <div class="modal-backdrop"></div>
         <div class="modal-panel">
-            <button class="modal-close" aria-label="Chiudi il fascicolo">✕ ESC</button>
-            
-            <div class="modal-dossier-header">
-                <span class="modal-stamp">DOCUMENTO UFFICIALE // CLASSE I</span>
-            </div>
+            <button class="modal-close" aria-label="Chiudi il capitolo">Chiudi ✕</button>
 
-            <p class="modal-eyebrow">Dossier N° 01 · 1642 — 1689</p>
-            <h2 id="titleInglese" class="modal-title">La Rivoluzione<br><em>Inglese</em></h2>
-            <p class="modal-subtitle">Dalla caduta dell'assolutismo Stuart alla nascita della Monarchia Costituzionale.</p>
-
-            <div class="modal-divider"></div>
+            <header class="modal-header">
+                <span class="modal-eyebrow">Capitolo I · Inghilterra · 1642 — 1689</span>
+                <h2 id="titleInglese" class="modal-title">La Rivoluzione <em>Inglese</em></h2>
+                <p class="modal-subtitle">Dalla caduta dell’assolutismo Stuart alla nascita della Monarchia Costituzionale.</p>
+                <div class="modal-divider"></div>
+            </header>
 
             <div class="modal-body">
                 <div class="dossier-intro">
@@ -329,9 +341,9 @@
                 <div class="dossier-section-block">
                     <h3>1. I semi dello scontro: Corona vs Parlamento</h3>
                     <ul>
-                        <li><strong>Diritto divino e tirannide fiscale:</strong> Carlo I Stuart riteneva il potere monarchico conferito direttamente da Dio. Dal 1629 sciolse il Parlamento per 11 anni e impose tasse d'emergenza senza voto, prima fra tutte la famigerata <em>Ship Money</em>.</li>
-                        <li><strong>La frattura religiosa:</strong> I puritani calvinisti rifiutavano le gerarchie anglicane e il cerimoniale quasi cattolico imposto dall'arcivescovo Laud, vedendovi un ritorno all'oscurantismo.</li>
-                        <li><strong>La Petition of Right (1628):</strong> Il Parlamento proclamò che nessun uomo libero poteva essere arrestato arbitrariamente né tassato senza consenso parlamentare (radici dell'<em>Habeas Corpus</em>).</li>
+                        <li><strong>Diritto divino e tirannide fiscale:</strong> Carlo I Stuart riteneva il potere monarchico conferito direttamente da Dio. Dal 1629 sciolse il Parlamento per 11 anni e impose tasse d’emergenza senza voto, prima fra tutte la famigerata <em>Ship Money</em>.</li>
+                        <li><strong>La frattura religiosa:</strong> I puritani calvinisti rifiutavano le gerarchie anglicane e il cerimoniale quasi cattolico imposto dall’arcivescovo Laud, vedendovi un ritorno all’oscurantismo.</li>
+                        <li><strong>La Petition of Right (1628):</strong> Il Parlamento proclamò che nessun uomo libero poteva essere arrestato arbitrariamente né tassato senza consenso parlamentare (radici dell’<em>Habeas Corpus</em>).</li>
                     </ul>
                 </div>
 
@@ -348,29 +360,29 @@
                         Lo scontro armato (1642–1646) vide fronteggiarsi i <strong>Cavaliers</strong> (realisti, aristocrazia terriera fedele al re) e i <strong>Roundheads</strong> (parlamentaristi, borghesia cittadina e puritani).
                     </p>
                     <p>
-                        La svolta bellica fu guidata da <strong>Oliver Cromwell</strong>, che creò il <em>New Model Army</em>: un esercito di volontari meritocratico, fortemente motivato da fede religiosa e rigore morale, che sbaragliò l'esercito regio nella battaglia di Naseby (1645).
+                        La svolta bellica fu guidata da <strong>Oliver Cromwell</strong>, che creò il <em>New Model Army</em>: un esercito di volontari meritocratico, fortemente motivato da fede religiosa e rigore morale, che sbaragliò l’esercito regio nella battaglia di Naseby (1645).
                     </p>
                 </div>
 
                 <div class="dossier-section-block">
                     <h3>3. Il Regicidio e il Protettorato (1649 — 1658)</h3>
                     <p>
-                        Il <strong>30 gennaio 1649</strong>, Carlo I fu decapitato a Whitehall davanti a una folla sbigottita: cadde il dogma dell'intoccabilità del re. Venne proclamato il <em>Commonwealth</em> (la Repubblica). Tuttavia, Cromwell accentrò presto tutti i poteri diventando Lord Protettore in una severa dittatura personale. Alla sua morte nel 1658, la repubblica non resse e nel 1660 fu richiamata la monarchia con Carlo II.
+                        Il <strong>30 gennaio 1649</strong>, Carlo I fu decapitato a Whitehall davanti a una folla sbigottita: cadde il dogma dell’intoccabilità del re. Venne proclamato il <em>Commonwealth</em> (la Repubblica). Tuttavia, Cromwell accentrò presto tutti i poteri diventando Lord Protettore in una severa dittatura personale. Alla sua morte nel 1658, la repubblica non resse e nel 1660 fu richiamata la monarchia con Carlo II.
                     </p>
                 </div>
 
                 <div class="dossier-section-block">
-                    <h3>4. La Gloriosa Rivoluzione & il Bill of Rights (1688 — 1689)</h3>
+                    <h3>4. La Gloriosa Rivoluzione &amp; il Bill of Rights (1688 — 1689)</h3>
                     <p>
-                        Quando Giacomo II tentò di restaurare il cattolicesimo e l'assolutismo, il Parlamento compì una mossa geniale senza spargimento di sangue: depose il re e offrì la corona allo statolder olandese <strong>Guglielmo d'Orange</strong>, a patto che firmasse la <strong>Dichiarazione dei Diritti (Bill of Rights, 1689)</strong>.
+                        Quando Giacomo II tentò di restaurare il cattolicesimo e l’assolutismo, il Parlamento compì una mossa decisiva senza spargimento di sangue: depose il re e offrì la corona allo statolder olandese <strong>Guglielmo d’Orange</strong>, a patto che firmasse la <strong>Dichiarazione dei Diritti (Bill of Rights, 1689)</strong>.
                     </p>
                     <div class="key-takeaways">
-                        <strong>L'eredità duratura:</strong>
-                        <p>Da quel giorno in Inghilterra vige il principio fondamentale <em>«Il Re regna ma non governa»</em>. Nessuna legge, tassa o esercito può esistere senza l'approvazione del Parlamento. Era nata la prima monarchia parlamentare del pianeta.</p>
+                        <strong>L’eredità duratura</strong>
+                        <p>Da quel giorno in Inghilterra vige il principio fondamentale <em>«Il Re regna ma non governa»</em>. Nessuna legge, tassa o esercito può esistere senza l’approvazione del Parlamento. Era nata la prima monarchia parlamentare del pianeta.</p>
                     </div>
                 </div>
 
-                <p class="source-ref">Archivio consultazione: <a href="https://it.wikipedia.org/wiki/Guerra_civile_inglese" target="_blank" rel="noopener noreferrer">Fascicolo Wikipedia · Guerra Civile Inglese ↗</a></p>
+                <p class="source-ref">Fonte di approfondimento: <a href="https://it.wikipedia.org/wiki/Guerra_civile_inglese" target="_blank" rel="noopener noreferrer">Wikipedia · Guerra Civile Inglese →</a></p>
             </div>
         </div>
     </div>
@@ -379,28 +391,25 @@
     <div class="modal" id="modalAmericana" role="dialog" aria-modal="true" aria-labelledby="titleAmericana" hidden>
         <div class="modal-backdrop"></div>
         <div class="modal-panel">
-            <button class="modal-close" aria-label="Chiudi il fascicolo">✕ ESC</button>
-            
-            <div class="modal-dossier-header">
-                <span class="modal-stamp">DOCUMENTO UFFICIALE // CLASSE II</span>
-            </div>
+            <button class="modal-close" aria-label="Chiudi il capitolo">Chiudi ✕</button>
 
-            <p class="modal-eyebrow">Dossier N° 02 · 1765 — 1783</p>
-            <h2 id="titleAmericana" class="modal-title">La Rivoluzione<br><em>Americana</em></h2>
-            <p class="modal-subtitle">Dalla rivolta del tè alla prima repubblica democratica moderna dell'Occidente.</p>
-
-            <div class="modal-divider"></div>
+            <header class="modal-header">
+                <span class="modal-eyebrow">Capitolo II · Tredici Colonie · 1765 — 1783</span>
+                <h2 id="titleAmericana" class="modal-title">La Rivoluzione <em>Americana</em></h2>
+                <p class="modal-subtitle">Dalla rivolta del tè alla prima repubblica democratica moderna dell’Occidente.</p>
+                <div class="modal-divider"></div>
+            </header>
 
             <div class="modal-body">
                 <div class="dossier-intro">
-                    <p>La Rivoluzione Americana non fu soltanto una guerra coloniale d'indipendenza: fu il primo banco di prova pratico delle teorie filosofiche dell'Illuminismo. Per la prima volta un patto sociale scritto fondò una repubblica sui <strong>diritti naturali inalienabili</strong> dell'individuo.</p>
+                    <p>La Rivoluzione Americana non fu soltanto una guerra coloniale d’indipendenza: fu il primo banco di prova pratico delle teorie filosofiche dell’Illuminismo. Per la prima volta un patto sociale scritto fondò una repubblica sui <strong>diritti naturali inalienabili</strong> dell’individuo.</p>
                 </div>
 
                 <div class="dossier-section-block">
                     <h3>1. Il conflitto delle imposte: «No Taxation Without Representation»</h3>
                     <ul>
                         <li><strong>Il costo della Guerra dei Sette Anni:</strong> Londra cercò di far pagare ai coloni i debiti del conflitto imponendo lo <em>Stamp Act</em> (1765) su bolli e documenti, e i dazi sulle importazioni di vetro, piombo e tè.</li>
-                        <li><strong>La rivendicazione giuridica:</strong> I coloni non rifiutavano l'autorità britannica in sé, ma il principio autocratico: nessun suddito poteva essere tassato da un parlamento (quello di Londra) in cui non sedeva alcun rappresentante eletto delle colonie.</li>
+                        <li><strong>La rivendicazione giuridica:</strong> I coloni non rifiutavano l’autorità britannica in sé, ma il principio autocratico: nessun suddito poteva essere tassato da un parlamento (quello di Londra) in cui non sedeva alcun rappresentante eletto delle colonie.</li>
                         <li><strong>Il Boston Tea Party (1773):</strong> Travestiti da nativi Mohawk, i patrioti rovesciarono in mare 342 casse di tè della Compagnia delle Indie Orientali nel porto di Boston, innescando le "leggi intollerabili" di re Giorgio III.</li>
                     </ul>
                 </div>
@@ -409,31 +418,31 @@
                     <blockquote>
                         «Noi riteniamo che queste verità siano evidenti di per sé: che tutti gli uomini sono creati uguali; che essi sono dotati dal loro Creatore di certi diritti inalienabili, tra i quali vi sono la Vita, la Libertà e il perseguimento della Felicità.»
                     </blockquote>
-                    <cite>— Thomas Jefferson, Dichiarazione d'Indipendenza (4 Luglio 1776)</cite>
+                    <cite>— Thomas Jefferson, Dichiarazione d’Indipendenza (4 Luglio 1776)</cite>
                 </div>
 
                 <div class="dossier-section-block">
-                    <h3>2. La Guerra di Liberazione & George Washington</h3>
+                    <h3>2. La Guerra di Liberazione &amp; George Washington</h3>
                     <p>
-                        Il Congresso Continentale di Filadelfia affidò il comando dell'Esercito Continentale a <strong>George Washington</strong>. Mal equipaggiati ma sostenuti da un fervore ideale e dalla guerriglia tattica, i coloni tennero testa all'esercito più potente del mondo.
+                        Il Congresso Continentale di Filadelfia affidò il comando dell’Esercito Continentale a <strong>George Washington</strong>. Mal equipaggiati ma sostenuti da un fervore ideale e dalla guerriglia tattica, i coloni tennero testa all’esercito più potente del mondo.
                     </p>
                     <p>
-                        La vittoria di Saratoga (1777) convinse la Francia di Luigi XVI e la Spagna a scendere in campo al fianco degli insorti. L'assedio decisivo di <strong>Yorktown (1781)</strong> costrinse il generale Cornwallis alla resa, suggellata con il <strong>Trattato di Parigi (1783)</strong>.
+                        La vittoria di Saratoga (1777) convinse la Francia di Luigi XVI e la Spagna a scendere in campo al fianco degli insorti. L’assedio decisivo di <strong>Yorktown (1781)</strong> costrinse il generale Cornwallis alla resa, suggellata con il <strong>Trattato di Parigi (1783)</strong>.
                     </p>
                 </div>
 
                 <div class="dossier-section-block">
-                    <h3>3. La Costituzione degli Stati Uniti (1787) & la Separazione dei Poteri</h3>
+                    <h3>3. La Costituzione degli Stati Uniti (1787) &amp; la Separazione dei Poteri</h3>
                     <p>
                         A Filadelfia i padri costituenti (Madison, Hamilton, Franklin, Washington) elaborarono un capolavoro istituzionale che applicava il pensiero di Montesquieu: una repubblica presidenziale federale fondata su un rigido equilibrio di pesi e contrappesi (<em>checks and balances</em>).
                     </p>
                     <div class="key-takeaways">
-                        <strong>L'eredità duratura:</strong>
-                        <p>La Costituzione degli Stati Uniti d'America è la più antica costituzione scritta ancora in vigore. Dimostrò all'Europa che la sovranità non scende dall'alto per grazia divina, ma promana dal basso per esplicito mandato popolare (<em>«We the People»</em>).</p>
+                        <strong>L’eredità duratura</strong>
+                        <p>La Costituzione degli Stati Uniti d’America è la più antica costituzione scritta ancora in vigore. Dimostrò all’Europa che la sovranità non scende dall’alto per grazia divina, ma promana dal basso per esplicito mandato popolare (<em>«We the People»</em>).</p>
                     </div>
                 </div>
 
-                <p class="source-ref">Archivio consultazione: <a href="https://it.wikipedia.org/wiki/Guerra_d%27indipendenza_americana" target="_blank" rel="noopener noreferrer">Fascicolo Wikipedia · Guerra d'Indipendenza Americana ↗</a></p>
+                <p class="source-ref">Fonte di approfondimento: <a href="https://it.wikipedia.org/wiki/Guerra_d%27indipendenza_americana" target="_blank" rel="noopener noreferrer">Wikipedia · Guerra d’Indipendenza Americana →</a></p>
             </div>
         </div>
     </div>
@@ -442,21 +451,18 @@
     <div class="modal" id="modalIndustriale" role="dialog" aria-modal="true" aria-labelledby="titleIndustriale" hidden>
         <div class="modal-backdrop"></div>
         <div class="modal-panel">
-            <button class="modal-close" aria-label="Chiudi il fascicolo">✕ ESC</button>
-            
-            <div class="modal-dossier-header">
-                <span class="modal-stamp">DOCUMENTO UFFICIALE // CLASSE III</span>
-            </div>
+            <button class="modal-close" aria-label="Chiudi il capitolo">Chiudi ✕</button>
 
-            <p class="modal-eyebrow">Dossier N° 03 · 1760 — 1840</p>
-            <h2 id="titleIndustriale" class="modal-title">La Rivoluzione<br><em>Industriale</em></h2>
-            <p class="modal-subtitle">Dalla trazione animale al vapore fossile: la nascita della civiltà tecnologica e urbana.</p>
-
-            <div class="modal-divider"></div>
+            <header class="modal-header">
+                <span class="modal-eyebrow">Capitolo III · Gran Bretagna · 1760 — 1840</span>
+                <h2 id="titleIndustriale" class="modal-title">La Rivoluzione <em>Industriale</em></h2>
+                <p class="modal-subtitle">Dalla trazione animale al vapore fossile: la nascita della civiltà tecnologica e urbana.</p>
+                <div class="modal-divider"></div>
+            </header>
 
             <div class="modal-body">
                 <div class="dossier-intro">
-                    <p>Diversamente dalle rivoluzioni politiche sancite da trattati o regicidi, la Rivoluzione Industriale fu una trasformazione silenziosa ma totale. Spezzò la "trappola malthusiana", moltiplicando in modo esponenziale la capacità produttiva della specie umana e plasmando per sempre l'ecologia e la società moderna.</p>
+                    <p>Diversamente dalle rivoluzioni politiche sancite da trattati o regicidi, la Rivoluzione Industriale fu una trasformazione silenziosa ma totale. Spezzò la "trappola malthusiana", moltiplicando in modo esponenziale la capacità produttiva della specie umana e plasmando per sempre l’ecologia e la società moderna.</p>
                 </div>
 
                 <div class="dossier-section-block">
@@ -464,13 +470,13 @@
                     <ul>
                         <li><strong>La rivoluzione agraria:</strong> Il fenomeno delle recinzioni (<em>enclosures</em>) concentrò i terreni nelle mani di grandi proprietari capitalisti, aumentando le rese agricole ed espellendo milioni di contadini verso le città in cerca di salario.</li>
                         <li><strong>Geologia favorevole:</strong> Il sottosuolo britannico era ricchissimo di ferro e soprattutto di <strong>carbone fossile</strong> facilmente estraibile vicino ai porti marittimi.</li>
-                        <li><strong>Commercio globale e stabilità:</strong> L'impero coloniale inglese garantiva materie prime a basso costo (cotone grezzo) e mercati di sbocco sterminati per i prodotti finiti.</li>
+                        <li><strong>Commercio globale e stabilità:</strong> L’impero coloniale inglese garantiva materie prime a basso costo (cotone grezzo) e mercati di sbocco sterminati per i prodotti finiti.</li>
                     </ul>
                 </div>
 
                 <div class="dossier-quote">
                     <blockquote>
-                        «La macchina a vapore ha liberato l'umanità dai vincoli della natura vivente, incatenandola però al ritmo inesorabile dell'orologio di fabbrica.»
+                        «La macchina a vapore ha liberato l’umanità dai vincoli della natura vivente, incatenandola però al ritmo inesorabile dell’orologio di fabbrica.»
                     </blockquote>
                     <cite>— Annotazione storica sul factory system (1830)</cite>
                 </div>
@@ -478,33 +484,32 @@
                 <div class="dossier-section-block">
                     <h3>2. Il trionfo del Vapore: Watt, i telai e la locomotiva</h3>
                     <p>
-                        Nel 1769, <strong>James Watt</strong> perfezionò la macchina a vapore con il condensatore separato, rendendola per la prima volta efficiente e utilizzabile ovunque, non più solo a ridosso dei corsi d'acqua.
+                        Nel 1769, <strong>James Watt</strong> perfezionò la macchina a vapore con il condensatore separato, rendendola per la prima volta efficiente e utilizzabile ovunque, non più solo a ridosso dei corsi d’acqua.
                     </p>
                     <p>
-                        L'accoppiata tra vapore e telai meccanici (Cartwright) rese la produzione tessile centinaia di volte più rapida. Nel 1814 George Stephenson costruì la prima locomotiva a vapore: con l'inaugurazione della ferrovia Liverpool-Manchester (1830), lo spazio e il tempo umano vennero polverizzati per sempre.
+                        L’accoppiata tra vapore e telai meccanici (Cartwright) rese la produzione tessile centinaia di volte più rapida. Nel 1814 George Stephenson costruì la prima locomotiva a vapore: con l’inaugurazione della ferrovia Liverpool-Manchester (1830), lo spazio e il tempo umano vennero ridisegnati per sempre.
                     </p>
                 </div>
 
                 <div class="dossier-section-block">
                     <h3>3. La nascita della Classe Operaia e la Questione Sociale</h3>
                     <p>
-                        Migliaia di famiglie si riversarono nelle città manifatturiere (Manchester, Birmingham, Leeds). Nacquero gli <em>slum</em> sovraffollati e privi di fognature, mentre nelle officine donne e bambini lavoravano fino a 14–16 ore al giorno in condizioni letali.
+                        Migliaia di famiglie si riversarono nelle città manifatturiere (Manchester, Birmingham, Leeds). Nacquero gli <em>slum</em> sovraffollati e privi di fognature, mentre nelle officine donne e bambini lavoravano fino a 14–16 ore al giorno in condizioni durissime.
                     </p>
                     <p>
                         La reazione operaia passò dalla ribellione disperata del <strong>luddismo</strong> (la distruzione dei macchinari) alla formazione delle prime società di mutuo soccorso e dei sindacati moderni (<em>Trade Unions</em>).
                     </p>
                     <div class="key-takeaways">
-                        <strong>L'eredità duratura:</strong>
+                        <strong>L’eredità duratura</strong>
                         <p>La Rivoluzione Industriale ha creato la borghesia imprenditoriale, il proletariato urbano e le grandi dottrine economiche contemporanee: dal liberismo di Adam Smith al socialismo scientifico di Karl Marx.</p>
                     </div>
                 </div>
 
-                <p class="source-ref">Archivio consultazione: <a href="https://it.wikipedia.org/wiki/Rivoluzione_industriale" target="_blank" rel="noopener noreferrer">Fascicolo Wikipedia · Rivoluzione Industriale ↗</a></p>
+                <p class="source-ref">Fonte di approfondimento: <a href="https://it.wikipedia.org/wiki/Rivoluzione_industriale" target="_blank" rel="noopener noreferrer">Wikipedia · Rivoluzione Industriale →</a></p>
             </div>
         </div>
     </div>
 
-    <!-- Collegamento allo script -->
     <script src="script.js"></script>
 </body>
 </html>
