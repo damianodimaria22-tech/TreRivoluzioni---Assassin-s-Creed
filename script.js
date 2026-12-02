@@ -1,7 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const header = document.getElementById('siteHeader');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
     const cards = Array.from(document.querySelectorAll('.dossier-card'));
     const filters = Array.from(document.querySelectorAll('.filter'));
     const emptyState = document.querySelector('.empty-state');
+
     const modals = Array.from(document.querySelectorAll('.modal'));
     const openButtons = document.querySelectorAll('.open-dossier-btn');
     const closeButtons = document.querySelectorAll('.modal-close');
@@ -9,21 +15,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let activeFilter = 'all';
 
+    // Header trasparente su hero -> avorio solido allo scroll
+    const handleScrollHeader = () => {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScrollHeader, { passive: true });
+    handleScrollHeader();
+
+    // Menu mobile
+    if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileDrawer.hidden;
+            mobileDrawer.hidden = !isHidden;
+            mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileDrawer.hidden = true;
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    // Animazioni editoriali allo scorrimento
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12 }
+        );
+        revealItems.forEach(el => observer.observe(el));
+    } else {
+        revealItems.forEach(el => el.classList.add('is-visible'));
+    }
+
     // Gestione filtri cronologici
     const updateCardVisibility = () => {
         let visibleCount = 0;
 
         cards.forEach(card => {
             const matches = activeFilter === 'all' || card.dataset.period === activeFilter;
-            
+
             if (matches) {
                 card.hidden = false;
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
+                card.classList.add('is-visible');
                 visibleCount++;
             } else {
                 card.hidden = true;
-                card.style.opacity = '0';
             }
         });
 
@@ -40,17 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Gestione apertura e chiusura modali dossier
-    const openModal = (modalId) => {
-        const targetModal = document.getElementById(modalId);
-        if (!targetModal) return;
-
-        // Chiude eventuali altre modali prima di aprirne una nuova
-        closeAllModals();
-        targetModal.hidden = false;
-        document.body.style.overflow = 'hidden';
-    };
-
+    // Gestione apertura e chiusura modali
     const closeModal = (modal) => {
         if (!modal) return;
         modal.hidden = true;
@@ -61,39 +99,43 @@ document.addEventListener('DOMContentLoaded', () => {
         modals.forEach(m => closeModal(m));
     };
 
-    // Click sui pulsanti "Apri Dossier Confidenziale"
+    const openModal = (modalId) => {
+        const targetModal = document.getElementById(modalId);
+        if (!targetModal) return;
+
+        closeAllModals();
+        targetModal.hidden = false;
+        const panel = targetModal.querySelector('.modal-panel');
+        if (panel) panel.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+    };
+
     openButtons.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            const modalId = btn.getAttribute('data-modal');
-            openModal(modalId);
+            openModal(btn.getAttribute('data-modal'));
         });
     });
 
-    // Click sul pulsante di chiusura (✕ ESC)
     closeButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            const modal = btn.closest('.modal');
-            closeModal(modal);
+            closeModal(btn.closest('.modal'));
         });
     });
 
-    // Click sullo sfondo scuro (backdrop) per chiudere
     backdrops.forEach(backdrop => {
         backdrop.addEventListener('click', () => {
-            const modal = backdrop.closest('.modal');
-            closeModal(modal);
+            closeModal(backdrop.closest('.modal'));
         });
     });
 
-    // Scorciatoie da tastiera: ESC per chiudere, 1, 2, 3 per aprire i dossier
+    // Scorciatoie da tastiera: ESC, 1, 2, 3
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeAllModals();
             return;
         }
 
-        // Se l'utente sta digitando in un campo di testo non attivare scorciatoie
         if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
 
         if (e.key === '1') openModal('modalInglese');
@@ -101,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === '3') openModal('modalIndustriale');
     });
 
-    // Supporto per i link di navigazione rapida nel footer
+    // Navigazione rapida nel footer
     document.querySelectorAll('[data-shortcut]').forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
@@ -112,6 +154,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Inizializzazione visibilità
     updateCardVisibility();
 });
